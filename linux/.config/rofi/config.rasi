@@ -10,9 +10,9 @@ configuration {
 @theme "/dev/null"
 
 * {
-	dim: #000000AA;
-	fg: #FFFFFF;
-	accent: #F92672;
+	dim: #111110AA;
+	fg: #e8e6e0;
+	accent: #e07840;
 	result-spacing: 50px;
 
 	background-color: transparent;

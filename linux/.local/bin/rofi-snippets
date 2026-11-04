@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# Pick a snippet with rofi and copy its output to the clipboard.
+# Each snippet is an executable in ~/.config/rofi/snippets.
+dir="$HOME/.config/rofi/snippets"
+value_color="#9e9c9888"
+
+mapfile -t names < <(find "$dir" -mindepth 1 -maxdepth 1 -executable -printf '%f\n' | sort)
+
+width=0
+for name in "${names[@]}"; do
+	((${#name} > width)) && width=${#name}
+done
+
+# Current values: first line only, right aligned to the longest
+values=()
+value_width=0
+for name in "${names[@]}"; do
+	value=$("$dir/$name" | head -n 1)
+	value=${value:-(empty)}
+	values+=("$value")
+	((${#value} > value_width)) && value_width=${#value}
+done
+
+rows=$(for i in "${!names[@]}"; do
+	value=${values[i]}
+	padding=$((value_width - ${#value}))
+	# Escape for pango markup
+	value=${value//&/\&amp;}
+	value=${value//</\&lt;}
+	value=${value//>/\&gt;}
+	printf '%-*s  %*s<span foreground="%s">%s</span>\n' \
+		"$width" "${names[i]}" "$padding" "" "$value_color" "$value"
+done)
+
+# -format i returns the row number, so values can't affect which snippet is picked
+index=$(printf '%s\n' "$rows" |
+	rofi -dmenu -i -no-custom -normal-window -format i -markup-rows -p "snippet: " \
+		-l 7 -theme-str 'element { padding: 0 0 0 9ch; } element-text { highlight: underline; }') || exit 0 # more rows don't fit the theme
+[ -n "$index" ] || exit 0
+pick=${names[index]}
+
+text=$("$dir/$pick")
+if [ -z "$text" ]; then
+	notify-send "rofi-snippets" "'$pick' is empty, check ~/.config/snippets.env"
+	exit 1
+fi
+
+printf '%s' "$text" | xclip -selection clipboard >/dev/null 2>&1
