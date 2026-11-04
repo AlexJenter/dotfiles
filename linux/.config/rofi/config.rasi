@@ -64,5 +64,5 @@ element selected {
 
 element-text {
 	text-color: inherit;
-	highlight: none;
+	highlight: underline;
 }

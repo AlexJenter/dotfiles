@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Blender Launcher
+Exec="/home/alex/Documents/Blender/Versions/Blender Launcher"
+Path=/home/alex/Documents/Blender/Versions
+Icon=blender
+Terminal=false
+Categories=Graphics;
