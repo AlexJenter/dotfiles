@@ -1,22 +1,23 @@
+/* Styled after tofi's fullscreen theme: https://github.com/philj56/tofi */
 configuration {
 	modi: "drun,run";
 	show-icons: false;
 	drun-display-format: "{name}";
+	display-drun: "run: ";
+	display-run: "run: ";
 }
 
 @theme "/dev/null"
 
 * {
-	bg: #24283B;
-	bg-alt: #414868;
-	fg: #C0CAF5;
-	fg-alt: #787C99;
-	accent: #7AA2F7;
-	padding-entry: 10px 10px;
+	dim: #000000AA;
+	fg: #FFFFFF;
+	accent: #F92672;
+	result-spacing: 50px;
 
 	background-color: transparent;
 	text-color: @fg;
-	font: "Iosevka Term 14";
+	font: "Iosevka Term 48";
 
 	border: 0;
 	margin: 0;
@@ -25,53 +26,43 @@ configuration {
 }
 
 window {
-	location: center;
-	anchor: center;
-	width: 640px;
-	background-color: @bg;
-	border: 1px;
-	border-color: @bg-alt;
+	fullscreen: true;
+	transparency: "real";
+	background-color: @dim;
 }
 
 mainbox {
-	spacing: 0;
+	padding: 35% 0 0 35%;
+	spacing: @result-spacing;
 	children: [ inputbar, listview ];
 }
 
 inputbar {
-	background-color: @bg-alt;
-	children: [ entry ];
+	children: [ prompt, entry ];
 }
 
 entry {
-    padding: @padding-entry;
-	placeholder: "Search";
-	placeholder-color: @fg-alt;
+	placeholder: "";
 }
 
 listview {
+	lines: 5;
+	expand: false;
+	fixed-height: true;
+	spacing: @result-spacing;
 	scrollbar: false;
-	padding: 0px 0;
 }
 
+/* Lines results up with the typed text, after the 5 character prompt */
 element {
-	padding: @padding-entry;
-	spacing: 10px;
-	text-color: @fg;
+	padding: 0 0 0 5ch;
 }
 
 element selected {
-	background-color: @accent;
-	text-color: @bg;
-}
-
-element-icon {
-	size: 22px;
-	background-color: transparent;
+	text-color: @accent;
 }
 
 element-text {
-	background-color: transparent;
 	text-color: inherit;
-	vertical-align: 0.5;
+	highlight: none;
 }
