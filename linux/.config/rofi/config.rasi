@@ -1,6 +1,6 @@
 configuration {
 	modi: "drun,run";
-	show-icons: true;
+	show-icons: false;
 	drun-display-format: "{name}";
 }
 
@@ -12,6 +12,7 @@ configuration {
 	fg: #C0CAF5;
 	fg-alt: #787C99;
 	accent: #7AA2F7;
+	padding-entry: 10px 10px;
 
 	background-color: transparent;
 	text-color: @fg;
@@ -30,36 +31,32 @@ window {
 	background-color: @bg;
 	border: 1px;
 	border-color: @bg-alt;
-	border-radius: 24px;
 }
 
 mainbox {
-	padding: 12px;
-	spacing: 8px;
+	spacing: 0;
 	children: [ inputbar, listview ];
 }
 
 inputbar {
-	padding: 10px 12px;
 	background-color: @bg-alt;
-	border-radius: 8px;
 	children: [ entry ];
 }
 
 entry {
+    padding: @padding-entry;
 	placeholder: "Search";
 	placeholder-color: @fg-alt;
 }
 
 listview {
-	lines: 7;
 	scrollbar: false;
+	padding: 0px 0;
 }
 
 element {
-	padding: 8px 12px;
+	padding: @padding-entry;
 	spacing: 10px;
-	border-radius: 8px;
 	text-color: @fg;
 }
 
