@@ -1,0 +1,5 @@
+entry {
+    placeholder: "Type here";
+    cursor: pointer;
+}
+
