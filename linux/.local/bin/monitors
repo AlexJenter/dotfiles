@@ -1,0 +1,22 @@
+#!/bin/sh
+# Switch the Acer monitors between this PC and the MacBook via DDC/CI (ddcutil).
+# usage: monitors [mac|pc]   (no argument = toggle)
+# needs: ddcutil, i2c-dev loaded, user in the i2c group (or run with sudo)
+PC=0x0f               # DP input. Write 0x0f; the Acer then reports it as 0x10.
+                      # Writing 0x10 lands on a ghost input (no signal).
+MAC=0x12              # HDMI-2
+DISPLAYS="2"          # add 1 here once the right monitor has HDMI: "1 2"
+
+case "$1" in
+  mac) target=$MAC ;;
+  pc)  target=$PC ;;
+  "")
+    cur=$(ddcutil -d 2 getvcp 60 | grep -o 'sl=0x[0-9a-f]*' | cut -d= -f2)
+    if [ "$cur" = "$MAC" ]; then target=$PC; else target=$MAC; fi
+    ;;
+  *) echo "usage: $0 [mac|pc]"; exit 1 ;;
+esac
+
+for d in $DISPLAYS; do
+  ddcutil -d "$d" setvcp 60 "$target"
+done

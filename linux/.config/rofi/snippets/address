@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Personal value lives outside this public repo
+. "$HOME/.config/snippets.env"
+printf %s "$SNIPPET_ADDRESS"
