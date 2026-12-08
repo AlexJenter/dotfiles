@@ -17,7 +17,7 @@ error_symbol = '[\$](red)'
 [directory]
 truncation_length = 0
 truncate_to_repo = false
-style = 'bright-black'
+style = 'italic bright-black'
 
 [git_branch]
 style = 'bright-black'

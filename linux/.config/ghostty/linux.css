@@ -1,0 +1,13 @@
+/* Ghostty window border, Catppuccin Frappé:
+   active window = text colour (#c6d0f5), inactive windows = muted overlay0 (#737994).
+   Edit live with the GTK Inspector (ctrl+shift+i in Ghostty). */
+
+window.csd {
+    border-radius: 9px;
+    outline: 2px solid #c6d0f5;
+    outline-offset: -2px;
+}
+
+window.csd:backdrop {
+    outline-color: #737994;
+}

@@ -16,3 +16,6 @@ keybind = cmd+s>s=toggle_quick_terminal
 split-divider-color = #606371
 macos-titlebar-style = transparent
 macos-titlebar-style = native
+
+# OS-specific settings, only present where that stow package is installed (? = optional)
+config-file = ?linux.conf
