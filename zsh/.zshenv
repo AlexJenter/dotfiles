@@ -5,6 +5,10 @@ ZDOTDIR=$HOME/.config/zsh
 PATH=$HOME/.local/bin/:$PATH
 PATH=$HOME/.composer/vendor/bin:$PATH
 
+# Supply-chain cooldown: npm ignores package versions published in the last 7 days
+# (npm >= 11.10; uv's equivalent lives in uv/.config/uv/uv.toml)
+export npm_config_min_release_age=7
+
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"                                                                 # This loads nvm
 [ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"                                       # This loads nvm

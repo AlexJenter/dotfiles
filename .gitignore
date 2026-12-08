@@ -1,0 +1,27 @@
+# Safety net: files that usually hold secrets never go into this public repo.
+# (General junk like .DS_Store and *.log is covered by the global ~/.config/git/ignore.)
+
+# package manager logins (npm login writes tokens here; the npm setting lives in zsh/.zshenv)
+.npmrc
+.yarnrc.yml
+.pypirc
+
+# environment files and credentials
+.env
+.env.*
+.netrc
+*credentials*
+.git-credentials
+
+# keys and certificates
+id_rsa*
+id_ed25519*
+id_ecdsa*
+*.pem
+*.key
+*.p12
+*.pfx
+*.gpg
+
+# tokens written by CLI tools
+**/gh/hosts.yml
