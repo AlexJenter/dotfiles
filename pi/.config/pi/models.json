@@ -1,0 +1,39 @@
+{
+  "$schema": "https://pi.dev/schemas/models.schema.json",
+  "providers": {
+    "deepseek": {
+      "modelOverrides": {
+        "deepseek-flash": {
+          "thinkingLevelMap": {
+            "medium": "medium"
+          }
+        }
+      }
+    },
+    "local": {
+      "name": "Local (llama.cpp)",
+      "baseUrl": "http://127.0.0.1:8080/v1",
+      "api": "openai-completions",
+      "apiKey": "none",
+      "compat": {
+        "supportsDeveloperRole": false,
+        "supportsStore": false,
+        "supportsReasoningEffort": true,
+        "thinkingFormat": "openai",
+        "maxTokensField": "max_tokens"
+      },
+      "models": [
+        {
+          "id": "qwen4-35b-a3b",
+          "name": "Qwen4 35B A3B (local)",
+          "reasoning": true,
+          "thinkingLevelMap": { "off": "off", "minimal": null, "low": "low", "medium": null, "high": "high", "xhigh": "xhigh" },
+          "input": ["text"],
+          "contextWindow": 65536,
+          "maxTokens": 16384,
+          "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
+        }
+      ]
+    }
+  }
+}

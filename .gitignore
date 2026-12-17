@@ -25,3 +25,9 @@ id_ecdsa*
 
 # tokens written by CLI tools
 **/gh/hosts.yml
+
+# pi coding-agent: secrets, generated caches, local binaries and session history
+**/.config/pi/auth.json
+**/.config/pi/models-store.json
+**/.config/pi/bin/
+**/.config/pi/sessions/

@@ -3,8 +3,16 @@
 ## setup symlinks
 
 ```sh
-stow --restow git nvim ...
+stow --restow git nvim pi ...
 ```
+
+## Pi coding agent
+
+`PI_CODING_AGENT_DIR` and `PI_CODING_AGENT_SESSION_DIR` are set in `zsh/.zshenv`:
+
+- Shared config lives in `~/.config/pi` (stowed from the `pi` package): `settings.json`, `models.json`, `extensions/`, `agents/`, `prompts/`.
+- Device-local files stay in `~/.config/pi` but are not stowed: `auth.json`, `models-store.json`, `bin/`.
+- Sessions live in `~/.local/state/pi/sessions`.
 
 ## Setup per OS
 

@@ -1,0 +1,16 @@
+{
+  "lastChangelogVersion": "1.10.0",
+  "defaultProvider": "deepseek",
+  "defaultModel": "deepseek-flash",
+  "defaultThinkingLevel": "medium",
+  "defaultTools": [
+    "read",
+    "bash",
+    "edit",
+    "write",
+    "+grep",
+    "+find",
+    "+ls",
+    "+codemode"
+  ]
+}
