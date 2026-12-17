@@ -4,7 +4,7 @@
 
 window.csd {
     border-radius: 9px;
-    outline: 2px solid #c6d0f5;
+    outline: 1px solid #c6d0f5;
     outline-offset: -2px;
 }
 
