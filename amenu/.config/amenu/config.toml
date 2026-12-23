@@ -1,0 +1,47 @@
+# amenu config — copy to ~/.config/amenu/config.toml
+#
+# Every key is optional; what you leave out keeps its default. Precedence is
+# defaults -> this file -> command-line flags, so `-l 5` still wins over
+# `max_rows` here.
+#
+# Set AMENU_CONFIG=/path/to/file.toml to try one out without touching the real
+# config. A missing config file is normal and not an error; a malformed one is
+# refused rather than ignored, so a typo tells you instead of doing nothing.
+
+# Font family. Omit for the system monospaced face, which is the default
+# because amenu's input is terminal output (ls -l, ps, git log --oneline) and
+# those columns only line up in a fixed-pitch font. A proportional font also
+# makes the auto-width estimate approximate.
+
+font = "Zed Mono"
+font_size = 16
+
+# Height of one result row. The query line follows it automatically, so the
+# query stays on the same grid as the results.
+# row_height = 28.0
+
+# Most rows shown at once; the list scrolls beyond this.
+# max_rows = 10
+
+# Left and right inset. The query text and the row text share it, which is what
+# makes them start on the same column.
+# padding = 10.0
+
+# The panel sizes itself to the longest match, clamped between these. It is
+# also capped by the screen width regardless of what you put here.
+# min_width = 400.0
+# max_width = 1200.0
+
+# Colours accept #rgb, #rrggbb or #rrggbbaa.
+#
+# Anything you leave unset uses the system's semantic colour, which is what
+# makes the panel follow light/dark mode automatically. Setting a literal here
+# opts that key out of appearance switching — deliberate for a fixed theme, but
+# worth knowing.
+[colors]
+# [colors.dark]
+# background = "#ff0066"
+# foreground = "#e8e8e8"
+# selection_background = "#2f6feb"
+# selection_foreground = "#ffffff"
+# match_foreground = "#ffb000"
