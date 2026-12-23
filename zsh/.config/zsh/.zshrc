@@ -11,8 +11,14 @@ elif [[ "$OSTYPE" == "darwin"* ]]; then
   KEY_DOWN='^[[B'
   export SSH_AUTH_SOCK="/Applications/1Password.app/Contents/MacOS/op-ssh-sign"
   export PATH="/opt/homebrew/bin:$PATH"
+  export PATH="$HOME/.local/bin:$PATH"
 else
 fi
+
+# Emacs keys (Ctrl-A, Ctrl-E, ...). Without this zsh switches to vi mode whenever
+# it inherits EDITOR=nvim, e.g. in a nested shell.
+bindkey -e
+bindkey '^[[3~' delete-char  # forward delete
 
 eval "$(starship init zsh)"
 export STARSHIP_CONFIG=~/.config/starship/starship.toml
@@ -76,3 +82,15 @@ if command -v fzf >/dev/null; then
     [ -f /usr/share/doc/fzf/examples/completion.zsh ] && source /usr/share/doc/fzf/examples/completion.zsh
   fi
 fi
+
+# Tab: normal completion. Tab twice: fzf, no ** needed
+# Don't use $LASTWIDGET here: zsh-autosuggestions overwrites it asynchronously.
+_tab_or_fzf() {
+  if [[ "$HISTNO:$CURSOR:$BUFFER" == "$_tab_state" ]]; then
+    local FZF_COMPLETION_TRIGGER=''
+  fi
+  zle fzf-completion
+  typeset -g _tab_state="$HISTNO:$CURSOR:$BUFFER"
+}
+zle -N _tab_or_fzf
+bindkey '^I' _tab_or_fzf

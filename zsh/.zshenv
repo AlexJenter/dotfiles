@@ -21,5 +21,6 @@ nvm use node --silent
 
 # Vite+ bin (https://viteplus.dev)
 [ -s "$HOME/.vite-plus/env" ] && . "$HOME/.vite-plus/env"
+[ -s "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 
 export PATH="$HOME/.config/composer/vendor/bin/:$PATH"
