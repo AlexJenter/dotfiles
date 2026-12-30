@@ -17,5 +17,8 @@ split-divider-color = #606371
 macos-titlebar-style = transparent
 macos-titlebar-style = native
 
+# tapered blaze trail behind the cursor
+custom-shader = shaders/cursor_blaze_tapered.glsl
+
 # OS-specific settings, only present where that stow package is installed (? = optional)
 config-file = ?linux.conf
