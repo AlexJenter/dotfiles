@@ -12,7 +12,7 @@
   format = ssh
 
 [gpg "ssh"]
-  program = gitconfig-gpg-ssh-program.sh
+  program = ~/.local/bin/gitconfig-gpg-ssh-program.sh
 
 [commit]
   gpgsign = true
